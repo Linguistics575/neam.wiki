@@ -1,3 +1,60 @@
+# Classification
+NEAM makes use of Java and Python. Details on how to modify both are given here.
+
+## Java
+Stanford CoreNLP is written in Java, so the part of NEAM dedicated to interfacing with it is also written in Java. We've managed to limit the use of Java down to one file, along with the CoreNLP JAR files; the JARs are located at `/neam/java/lib`, and the rest is located at `/neam/java/neam/clms/neam/classify/`. If you need to modify the Java code, a handy compilation script is located at `/neam/java/neam/compile`. Instructions on how to use the CoreNLP Java API are found on Stanford's [website](https://stanfordnlp.github.io/CoreNLP/api.html), and further details can be found in the [Javadocs](https://nlp.stanford.edu/nlp/javadoc/javanlp/).
+
+## Python
+Most of NEAM's source code is written in Python.
+
+### Modifying the pipeline
+To add to the pipeline, create a new file in `/neam/python/classification/`, and define a class that extends `neam.python.classification.processing.NEAMProcessor`. You will need to create an `__init__` method that passes up the expected input and output types of your processor, as well as a `run` method that defines how the processor will process the incoming data.
+
+##### /neam/python/classification/my_processor.py
+```
+from neam.python.classification.processing import NEAMProcessor
+
+class MyProcessor(NEAMProcessor):
+    def __init__(self):
+        super().__init__(str, str)
+
+    def run(self, text):
+        # Process the text in some way
+        return text
+```
+To add your processor to the pipeline, create a new instance of it within the pipeline in `/neam/python/neam.py`:
+
+##### /neam/python/neam.py
+```
+from neam.python.classification.my_processor import MyProcessor
+...
+
+def neam(input_file, model=None, year=1900, expand=None, retag=None):
+    ...
+    pipeline = Pipeline([
+        TitleAnnotator(),
+        MyProcessor(),
+        ...
+    ])
+    ...
+```
+Processors in the pipeline are run in the order they are listed, so you are free to place your processor at a point that makes sense for the input and output you expect.
+
+### Retraining the title annotator
+The processor that tags titles was only trained on a couple of Emma B. Andrews' journals (volumes 7 and 18), so it is very likely that it will run into problems if you try to use it on a different author. However, NEAM comes with a tool that will let you rapidly generate new training data for the title classifier. To use it, open a terminal and navigate to `/neam/python/tools` (relative to the NEAM root directory), and then type:
+
+`python3 annotate.py path/to/input/journal path/to/output/model`
+
+You will be presented with each line in the file, along with the lines before and after it, at which point you should either type `I` (for "inside a title") or `O` (for "outside a title"), and press `Enter`.
+
+At this point, you can navigate to `/neam/python/classification`, where you can run
+
+`python3 title_classifier.py path/to/output/model`
+
+This will train NLTK's MaxEnt classifier using the data you created. This will take a while, as the trainer will run for 20 iterations before terminating.
+
+You are also free to use data that you train from multiple files; to do so, simply copy the text from one file and paste it after all of the text of the other file. (Or, if you prefer, `cat file1 >> file2`.) This must be done before the model is trained; training should be done on this resulting file.
+
 # Evaluation
 `evaluate.sh` in the root directory is intended as a development tool. It allows the user to compare a TEI-tagged text with the gold standard tagging of that same text and evaluate the accuracy of the tags. The script works by doing pairwise token comparisons to find when tags match or don't match those in the gold standard. For this reason, it is necessary for the text contained in all of the tags to be identical in the file to be evaluated and the gold standard.
 
