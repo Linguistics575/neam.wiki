@@ -68,3 +68,14 @@ The three measures used in evaluation are precision, recall, and f-measure. Thes
 Given the nature of The Emma B. Andrews Diary Project, it is possible that there will be many discrepancies between the two files being compared. This would be due to the fact that the text in the raw text document fed to NEAM was not the same as the text present in the XML gold standard due to proofing that human annotators did while creating the XML file. The evaluation script, upon encountering a discrepancy, will print the two different tokens and their context in the test file (the file being evaluated) and the gold file (the gold standard file). One of the files will need to be edited so the two no longer differ, and the script can be run again. If one of the files has more tokens than the other, these tokens will be dumped to stdout. The two files need to have the same number of tokens before evaluation can be carried out.
 
 It is advised to redirect stderr to a file, as when incorrect or missing tags are encountered they are dumped to stderr for error analysis. The dump includes what is present in the test file surrounded by square brackets, followed by "VS", followed by what is present in the gold file surrounded by square brackets.
+
+# Web application
+NEAM is able to be packaged up into a web application and hosted on a server.
+
+## Installation
+To install NEAM on a server, your server must meet all of NEAM's regular [requirements](https://github.com/Linguistics575/neam/wiki/User-Guide), including Python 3 and Java 1.8, but must also have [Redis](https://redis.io/) installed. Redis is a simple, high efficiency database available on most web servers. The setup process will vary by the server architecture. You're going to want to see how your particular server wants Python applications (specifically [Flask](http://flask.pocoo.org/) applications) installed, as well as how to access its installation of Java. NEAM's web app route is located at `/neam/python/app`.
+
+## Editing assets
+Editing of the web framework should be done by following the [Flask](http://flask.pocoo.org/) documentation. If you need to change NEAM's CSS or JavaScript assets, they are found in `/neam/python/app/assets`. To compile them, NEAM makes use of [laravel-mix](https://github.com/JeffreyWay/laravel-mix). You will need [NPM](https://www.npmjs.com/) installed; once you have it, typing `npm install` from `/neam/python/app` will install `laravel-mix`, along with all other web dependencies NEAM needs for development. `npm run prod` will compile all of the assets for the web.
+
+**N.B. You should NOT run `npm install` on a production environment, as it has the potential to open your site up to malicious JavaScript insertion.** Only install it on a local environment (e.g. your personal computer).
