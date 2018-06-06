@@ -1,5 +1,3 @@
-# NEAM: Named-Entity Automatic Markup on Historical Texts
-
 NEAM is a system for extracting and tagging named entities in historical texts as part of the 
 [Emma B. Andrews Diary Project](http://www.emmabandrews.org/project/). One of the aims of this
 project is the digitization and markup of various primary historical documents from the 'Golden
