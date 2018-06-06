@@ -65,9 +65,13 @@ The three measures used in evaluation are precision, recall, and f-measure. Thes
 * Recall = correct guesses / possible correct guesses
 * F-measure = 2 * ((precision*recall) / (precision+recall))
 
+The maximum value for each of these measures is 1, while the minimum is 0.
+
 Given the nature of The Emma B. Andrews Diary Project, it is possible that there will be many discrepancies between the two files being compared. This would be due to the fact that the text in the raw text document fed to NEAM was not the same as the text present in the XML gold standard due to proofing that human annotators did while creating the XML file. The evaluation script, upon encountering a discrepancy, will print the two different tokens and their context in the test file (the file being evaluated) and the gold file (the gold standard file). One of the files will need to be edited so the two no longer differ, and the script can be run again. If one of the files has more tokens than the other, these tokens will be dumped to stdout. The two files need to have the same number of tokens before evaluation can be carried out.
 
 It is advised to redirect stderr to a file, as when incorrect or missing tags are encountered they are dumped to stderr for error analysis. The dump includes what is present in the test file surrounded by square brackets, followed by "VS", followed by what is present in the gold file surrounded by square brackets.
+
+In the original development of NEAM, Volume 18 of the Emma B. Andrews diaries were used as a dev set and Volume 1 was used for the final test. There are a number of differences between these two volumes, such as Volume 1 containing references to many more tombs and other entities. For this reason it may be preferable for future developers to use a different volume as their dev set.
 
 # Web application
 NEAM is able to be packaged up into a web application and hosted on a server.
