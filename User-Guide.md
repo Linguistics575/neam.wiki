@@ -23,7 +23,7 @@ can follow the appropriate platform-specific instructions below to set this up. 
 to install Stanford CoreNLP yourself; NEAM will do this for you the first time you call it.
 
 ### Linux
-Start Terminal by typing `Ctrl + Alt + T` and run the following command:
+Start a terminal. (In Ubuntu, this can be done by typing `Ctrl + Alt + T`; if you are using a different Linux distribution and this command does not work for you, please consult your particular distribution's documentation.) From the terminal, run the following command:
 
 `export JAVA_HOME="/path/to/java"`
 
@@ -50,7 +50,7 @@ dependencies by typing
 
 `pip install -r requirements.txt`
 
-in Terminal from the NEAM root directory. Note: if you have multiple versions of pip installed 
+in a terminal from the NEAM root directory. Note: if you have multiple versions of pip installed 
 (e.g., one for Python 2.7 and one for Python 3), you will need to use the command `pip3` instead
 of `pip`. Root/administrative privileges are required to install dependencies through this 
 method. If you do not have root privileges, see "Usage" below for running NEAM in a virtual 
@@ -60,7 +60,7 @@ environment.
 
 ## Tagging
 If you were able to install NEAM's Python dependencies, NEAM can be run by calling
-`./neam.py <file>` in Terminal, where `<file>` is a text document to be tagged. 
+`./neam.py <file>` in a terminal, where `<file>` is a text document to be tagged. 
 
 If you were not able to install its dependencies, running `./neam.sh <file>` will initialize a 
 virtual environment and install the dependencies before running NEAM. The virtual environment 
