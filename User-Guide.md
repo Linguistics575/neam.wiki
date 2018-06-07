@@ -82,3 +82,6 @@ You can optionally include a sequence of tags you want evaluated after this. If 
 included, persname, placename, and orgname are evaluated by default. The evaluation script will 
 dump all incorrect taggings to stderr. This can be redirected to a file using `2>` at the end of
 the call followed by the desired filename when executing the script.
+
+## Web interface
+NEAM is capable of running as a web application; however, it is not presently located on a server able to handle its dependencies. A non-functional (i.e. visual-only; no annotation) demo can be found [here](https://neam.herokuapp.com/). On a functional web application, texts can be annotated by uploading a file, and then filling out as much metadata about the file as possible. After the file has been annotated, a complete TEI XML file will automatically be downloaded. At the present time, you would need to remain on the page until the annotation completes. In the future, we hope to implement a feature where the site could email the file to you, so that you would not need to remain on the page.
